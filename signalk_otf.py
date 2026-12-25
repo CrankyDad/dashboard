@@ -1,7 +1,6 @@
 # 
 # Class for fetching all data for self and can then return a subset
 # based of paths. This mimics a the delta messages sent
-#
 import requests
 import logging
 import datetime as dt
@@ -15,7 +14,7 @@ class SignalkOTF:
 		self.url = 'http://{}:{}/signalk/v1/api/vessels/self'.format(signalk_host, signalk_port)
 		self.data = None 
 	
-	def refresh(self): 
+	def refresh(self):
 	   # """Hämtar en ny snapshot från Signal K.""" 
 		logger.debug("signalk_otf.refresh: OTF to the data")
 		response = requests.get(self.url, timeout=5) 
@@ -41,7 +40,8 @@ class SignalkOTF:
 		if isinstance(item, dict): 
 			return item.get("value", default) 
 		return default 
-		
+	
+	#This is the method used by draw to get an updated set of data	
 	def update_values(self, values, paths):
 		self.refresh
 		

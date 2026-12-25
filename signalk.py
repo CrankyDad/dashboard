@@ -3,7 +3,7 @@ import json
 import websocket
 import threading
 import logging
-from config import signalk_host, signalk_port, dashboard
+from config import signalk_host, signalk_port, dashboard, one_time_fetch, notification_filter
 
 logger = logging.getLogger(__name__)
 ws=None
@@ -54,15 +54,17 @@ def subscribe(ws, pathlist):
  # Then subscribe to feed
  # The data is to be sent every 85s second (twice per shortest refresh)
 	subscribes = []
-	for path in pathlist:
-		subscribes.append({
-			'path': str(path),
-			'period': 85000,
-			'format': 'delta',
-			'policy': 'fixed'
-		})
+	# Do not add subscribed paths if we do one-time fetches
+	if not one_time_fetch:
+		for path in pathlist:
+			subscribes.append({
+				'path': str(path),
+				'period': 85000,
+				'format': 'delta',
+				'policy': 'fixed'
+			})
 	
-# Data thayt are to sent at higher interval (screen changes,alarms etc)
+# Data that are to sent at higher interval (screen changes,alarms etc)
 	sf_paths=[]
 	sf_paths.append('navigation.state')
 		

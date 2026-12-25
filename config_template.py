@@ -25,9 +25,10 @@ partial_frame_limit = 20
 # do not make this too short if the screen is not using partial refresh.
 # As per WaveShare notes, a full refresh time should not be lower than 180s (180000 ms)
 # 10 minutes are 600.000 ms
+# Alarms and change of state will redraw when they occur
 loop_time_alarm=30000
-loop_time_moving=180000
-loop_time_anchor=300000
+loop_time_moving=300000
+loop_time_anchor=600000
 loop_time_moored=600000
 
 #### One-time fetch #######
