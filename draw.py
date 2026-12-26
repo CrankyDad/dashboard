@@ -54,6 +54,11 @@ class Draw:
 		self.time_draw = ImageDraw.Draw(self.time_image)
 		self.display_image = Image.new('1', (self.target.width, self.target.height), 1)
 		self.display_draw = ImageDraw.Draw(self.display_image)
+		
+		self.max_height=max(dashboard['layout']['first_row_height'],dashboard['layout']['other_row_height'])
+		self.max_width=0
+		self.slot_image = None
+		self.slot_draw = None
 
 	def set_display(self, display):
 		logger.debug("set_display: Entering set_display with {} as display".format(display))
@@ -72,10 +77,15 @@ class Draw:
 			temp_display = self.navigation_state
 
 ## No change in displays/mode, just return
-		if self.display == temp_display:
+		if self.display == temp_display or self.display == None:
 			return
 		
 		logger.debug("set_display: Switching to {} display mode".format(temp_display))
+## Update scratch pad slot image
+		self.max_width=max(int((self.target.width - dashboard['layout']['space_edges']) / dashboard['layout'][self.display]['number_of_top_slots']), int((self.target.width - dashboard['layout']['space_edges']) / dashboard['layout'][self.display]['number_of_mid_slots']))
+		self.slot_image = Image.new("1", (max_width, max_height), 1)
+		self.slot_draw = ImageDraw.Draw(self.slot_image)
+
 		self.display = temp_display
 		self.prepare_display()
 		self.draw_full_frame()
@@ -147,7 +157,7 @@ class Draw:
 				'rendered': False
 			}
 
-	
+# This function draws all the data slots
 	def draw_slot(self, path):
 		self.prepare_slot_data(path)
 		if self.values[path]['rendered'] == True:
@@ -255,6 +265,7 @@ class Draw:
 	def draw_full_frame(self):
 		self.draw_frame(not(config.partial_update))
 
+#  This is the main function called by the redraw timer
 	def draw_frame(self, full = False):
 		if self.drawing == True:
 			logger.debug("draw_frame(): Already drawing screen. Abort draw")

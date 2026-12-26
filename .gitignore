@@ -8,3 +8,5 @@ assets/*.ttf
 *~
 *.bak*
 testbed
+.venv/
+*.ini
